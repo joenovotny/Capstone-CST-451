@@ -24,7 +24,13 @@
 <td>@x.User?.FullName</td>
 <td>@x.Status</td>
 <td>
-<a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@x.SurveyId">Edit</a> <a class="btn btn-sm btn-outline-secondary" asp-controller="Findings" asp-action="Create" asp-route-surveyId="@x.SurveyId">Add Finding</a>
+<a class="btn btn-sm btn-outline-primary"
+   asp-action="Edit"
+   asp-route-id="@x.SurveyId">Edit</a>
+<a class="btn btn-sm btn-outline-secondary"
+   asp-controller="Findings"
+   asp-action="Create"
+   asp-route-surveyId="@x.SurveyId">Add Finding</a>
 </td>
 </tr>
 }</tbody>

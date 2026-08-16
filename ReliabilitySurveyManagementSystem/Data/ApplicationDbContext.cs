@@ -16,13 +16,50 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
-        builder.Entity<User>().HasIndex(x => x.Username).IsUnique();
-        builder.Entity<Customer>().HasMany(x => x.Facilities).WithOne(x => x.Customer).HasForeignKey(x => x.CustomerId).OnDelete(DeleteBehavior.Restrict);
-        builder.Entity<Facility>().HasMany(x => x.Assets).WithOne(x => x.Facility).HasForeignKey(x => x.FacilityId).OnDelete(DeleteBehavior.Restrict);
-        builder.Entity<Facility>().HasMany(x => x.Surveys).WithOne(x => x.Facility).HasForeignKey(x => x.FacilityId).OnDelete(DeleteBehavior.Restrict);
-        builder.Entity<User>().HasMany(x => x.Surveys).WithOne(x => x.User).HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
-        builder.Entity<Survey>().HasMany(x => x.Findings).WithOne(x => x.Survey).HasForeignKey(x => x.SurveyId).OnDelete(DeleteBehavior.Cascade);
-        builder.Entity<Asset>().HasMany(x => x.Findings).WithOne(x => x.Asset).HasForeignKey(x => x.AssetId).OnDelete(DeleteBehavior.Restrict);
-        builder.Entity<Finding>().HasMany(x => x.Recommendations).WithOne(x => x.Finding).HasForeignKey(x => x.FindingId).OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<User>()
+            .HasIndex(user => user.Username)
+            .IsUnique();
+
+        builder.Entity<Customer>()
+            .HasMany(customer => customer.Facilities)
+            .WithOne(facility => facility.Customer)
+            .HasForeignKey(facility => facility.CustomerId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Facility>()
+            .HasMany(facility => facility.Assets)
+            .WithOne(asset => asset.Facility)
+            .HasForeignKey(asset => asset.FacilityId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Facility>()
+            .HasMany(facility => facility.Surveys)
+            .WithOne(survey => survey.Facility)
+            .HasForeignKey(survey => survey.FacilityId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<User>()
+            .HasMany(user => user.Surveys)
+            .WithOne(survey => survey.User)
+            .HasForeignKey(survey => survey.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Survey>()
+            .HasMany(survey => survey.Findings)
+            .WithOne(finding => finding.Survey)
+            .HasForeignKey(finding => finding.SurveyId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<Asset>()
+            .HasMany(asset => asset.Findings)
+            .WithOne(finding => finding.Asset)
+            .HasForeignKey(finding => finding.AssetId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Finding>()
+            .HasMany(finding => finding.Recommendations)
+            .WithOne(recommendation => recommendation.Finding)
+            .HasForeignKey(recommendation => recommendation.FindingId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

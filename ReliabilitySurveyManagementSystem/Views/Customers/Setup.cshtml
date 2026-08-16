@@ -238,13 +238,33 @@ function renumber(){
   });
  });
 }
-document.getElementById('addFacility').addEventListener('click',()=>{list.append(document.getElementById('facilityTemplate').content.cloneNode(true));renumber();});
-list.addEventListener('click',event=>{
- if(event.target.classList.contains('remove-facility')&&list.querySelectorAll('.facility-row').length>1)event.target.closest('.facility-row').remove();
- if(event.target.classList.contains('add-asset'))event.target.closest('.facility-row').querySelector('.asset-list').append(document.getElementById('assetTemplate').content.cloneNode(true));
- if(event.target.classList.contains('remove-asset'))event.target.closest('.asset-row').remove();
- renumber();
+document.getElementById('addFacility').addEventListener('click', () => {
+    const template = document.getElementById('facilityTemplate');
+    list.append(template.content.cloneNode(true));
+    renumber();
 });
+
+list.addEventListener('click', event => {
+    const target = event.target;
+    const facilityRows = list.querySelectorAll('.facility-row');
+
+    if (target.classList.contains('remove-facility') && facilityRows.length > 1) {
+        target.closest('.facility-row').remove();
+    }
+
+    if (target.classList.contains('add-asset')) {
+        const assetList = target.closest('.facility-row').querySelector('.asset-list');
+        const template = document.getElementById('assetTemplate');
+        assetList.append(template.content.cloneNode(true));
+    }
+
+    if (target.classList.contains('remove-asset')) {
+        target.closest('.asset-row').remove();
+    }
+
+    renumber();
+});
+
 renumber();
 </script>
 }

@@ -22,7 +22,13 @@
 <td>@x.FindingDescription</td>
 <td>@x.Severity</td>
 <td>
-<a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@x.FindingId">Edit</a> <a class="btn btn-sm btn-outline-secondary" asp-controller="Recommendations" asp-action="Create" asp-route-findingId="@x.FindingId">Recommend</a>
+<a class="btn btn-sm btn-outline-primary"
+   asp-action="Edit"
+   asp-route-id="@x.FindingId">Edit</a>
+<a class="btn btn-sm btn-outline-secondary"
+   asp-controller="Recommendations"
+   asp-action="Create"
+   asp-route-findingId="@x.FindingId">Recommend</a>
 </td>
 </tr>
 }</tbody>
