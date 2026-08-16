@@ -1,10 +1,97 @@
-using System.Security.Claims; using Microsoft.AspNetCore.Authorization; using Microsoft.AspNetCore.Mvc; using Microsoft.AspNetCore.Mvc.Rendering; using Microsoft.EntityFrameworkCore; using ReliabilitySurveyManagementSystem.Data; using ReliabilitySurveyManagementSystem.Models;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using ReliabilitySurveyManagementSystem.Data;
+using ReliabilitySurveyManagementSystem.Models;
+
 namespace ReliabilitySurveyManagementSystem.Controllers;
-[Authorize] public class SurveysController(ApplicationDbContext db):Controller
+
+[Authorize]
+public class SurveysController(ApplicationDbContext db) : Controller
 {
- public async Task<IActionResult>Index()=>View(await db.Surveys.Include(x=>x.Facility).Include(x=>x.User).OrderByDescending(x=>x.SurveyDate).ToListAsync());
- async Task Choices(int? id=null)=>ViewBag.Facilities=new SelectList(await db.Facilities.OrderBy(x=>x.FacilityName).ToListAsync(),"FacilityId","FacilityName",id);
- public async Task<IActionResult>Create(){await Choices();return View("Edit",new Survey());}public async Task<IActionResult>Edit(int id){var x=await db.Surveys.FindAsync(id);if(x==null)return NotFound();await Choices(x.FacilityId);return View(x);}
- [HttpPost,ValidateAntiForgeryToken]public async Task<IActionResult>Save(Survey x){x.UserId=int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);if(!ModelState.IsValid){await Choices(x.FacilityId);return View("Edit",x);}if(x.SurveyId==0)db.Add(x);else db.Update(x);await db.SaveChangesAsync();TempData["Success"]="Survey saved.";return RedirectToAction(nameof(Index));}
- [Authorize(Roles="Administrator"),HttpPost,ValidateAntiForgeryToken]public async Task<IActionResult>Delete(int id){var x=await db.Surveys.FindAsync(id);if(x!=null){db.Remove(x);await db.SaveChangesAsync();}return RedirectToAction(nameof(Index));}
+    public async Task<IActionResult> Index()
+    {
+        var surveys = await db.Surveys
+            .Include(survey => survey.Facility)
+            .Include(survey => survey.User)
+            .OrderByDescending(survey => survey.SurveyDate)
+            .ToListAsync();
+
+        return View(surveys);
+    }
+
+    public async Task<IActionResult> Create()
+    {
+        await LoadFacilities();
+        return View("Edit", new Survey());
+    }
+
+    public async Task<IActionResult> Edit(int id)
+    {
+        var survey = await db.Surveys.FindAsync(id);
+        if (survey is null)
+        {
+            return NotFound();
+        }
+
+        await LoadFacilities(survey.FacilityId);
+        return View(survey);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Save(Survey survey)
+    {
+        survey.UserId = int.Parse(
+            User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+        if (!ModelState.IsValid)
+        {
+            await LoadFacilities(survey.FacilityId);
+            return View("Edit", survey);
+        }
+
+        if (survey.SurveyId == 0)
+        {
+            db.Add(survey);
+        }
+        else
+        {
+            db.Update(survey);
+        }
+
+        await db.SaveChangesAsync();
+        TempData["Success"] = "Survey saved.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [Authorize(Roles = "Administrator")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var survey = await db.Surveys.FindAsync(id);
+        if (survey is not null)
+        {
+            db.Remove(survey);
+            await db.SaveChangesAsync();
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    private async Task LoadFacilities(int? selectedId = null)
+    {
+        var facilities = await db.Facilities
+            .OrderBy(facility => facility.FacilityName)
+            .ToListAsync();
+
+        ViewBag.Facilities = new SelectList(
+            facilities,
+            "FacilityId",
+            "FacilityName",
+            selectedId);
+    }
 }

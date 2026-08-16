@@ -12,7 +12,12 @@
 <div class="col-md-6">
 <div class="d-flex justify-content-between align-items-center">
 <label asp-for="AssetId" class="form-label">Asset</label>
-<button type="button" class="btn btn-sm btn-outline-primary mb-1" data-bs-toggle="modal" data-bs-target="#quickAssetModal">+ Add New Asset</button>
+<button type="button"
+        class="btn btn-sm btn-outline-primary mb-1"
+        data-bs-toggle="modal"
+        data-bs-target="#quickAssetModal">
+    + Add New Asset
+</button>
 </div>
 <select asp-for="AssetId" asp-items="ViewBag.Assets" class="form-select">
 </select>
@@ -58,7 +63,9 @@
 <div class="modal-body">
 <div id="quickAssetError" class="alert alert-danger d-none">
 </div>
-<form id="quickAssetForm" asp-action="CreateAssetQuick" method="post">@Html.AntiForgeryToken()<input type="hidden" name="surveyId" id="quickSurveyId"/>
+<form id="quickAssetForm" asp-action="CreateAssetQuick" method="post">
+@Html.AntiForgeryToken()
+<input type="hidden" name="surveyId" id="quickSurveyId"/>
 <div class="mb-3">
 <label for="quickAssetName" class="form-label">Asset Name</label>
 <input id="quickAssetName" name="assetName" class="form-control" required maxlength="100"/>
