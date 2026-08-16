@@ -1,0 +1,29 @@
+@model ReliabilitySurveyManagementSystem.ViewModels.LoginViewModel
+@{ViewData["Title"]="Log in";}
+<div class="row justify-content-center">
+<div class="col-md-5">
+<div class="card shadow-sm">
+<div class="card-body p-4">
+<h1 class="h3">Reliability Survey Login</h1>
+<p class="text-muted">Enter your account.</p>
+<form method="post">
+<div asp-validation-summary="ModelOnly" class="text-danger">
+</div>
+<div class="mb-3">
+<label asp-for="Username" class="form-label">
+</label>
+<input asp-for="Username" class="form-control"/>
+</div>
+<div class="mb-3">
+<label asp-for="Password" class="form-label">
+</label>
+<input asp-for="Password" class="form-control"/>
+</div>
+<button class="btn btn-primary w-100">Log in</button>
+</form>
+<hr/>
+<small class="text-muted">Demo: admin / Admin123! or specialist / Survey123!</small>
+</div>
+</div>
+</div>
+</div>

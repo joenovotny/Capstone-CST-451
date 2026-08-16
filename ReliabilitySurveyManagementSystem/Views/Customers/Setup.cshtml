@@ -1,0 +1,250 @@
+@model ReliabilitySurveyManagementSystem.ViewModels.CustomerSetupViewModel
+@{ ViewData["Title"] = "Add New Customer"; }
+
+<h1>Add New Customer</h1>
+<p class="text-muted">Enter the customer, its facilities, and the assets located at each facility.</p>
+
+<form asp-action="Setup" method="post" id="customerSetupForm">
+    <div asp-validation-summary="All" class="text-danger">
+</div>
+    <div class="card mb-4">
+        <div class="card-header">
+<strong>Customer Information</strong>
+</div>
+        <div class="card-body row g-3">
+            <div class="col-md-6">
+<label asp-for="Customer.CustomerName" class="form-label">Customer Name</label>
+<input asp-for="Customer.CustomerName" class="form-control"/>
+</div>
+            <div class="col-md-6">
+<label asp-for="Customer.Industry" class="form-label">
+</label>
+<input asp-for="Customer.Industry" class="form-control"/>
+</div>
+            <div class="col-md-4">
+<label asp-for="Customer.ContactName" class="form-label">Contact Name</label>
+<input asp-for="Customer.ContactName" class="form-control"/>
+</div>
+            <div class="col-md-4">
+<label asp-for="Customer.ContactEmail" class="form-label">Contact Email</label>
+<input asp-for="Customer.ContactEmail" class="form-control"/>
+</div>
+            <div class="col-md-4">
+<label asp-for="Customer.ContactPhone" class="form-label">Contact Phone</label>
+<input asp-for="Customer.ContactPhone" class="form-control"/>
+</div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+<h2 class="h4 mb-0">Facilities and Assets</h2>
+<button type="button" class="btn btn-outline-primary" id="addFacility">+ Add Another Facility</button>
+</div>
+    <div id="facilityList">
+        @for(var i=0;i<Model.Facilities.Count;i++)
+        {
+            <div class="card mb-4 facility-row" data-facility-index="@i">
+                <div class="card-header d-flex justify-content-between">
+<strong class="facility-title">Facility @(i+1)</strong>
+<button type="button" class="btn btn-sm btn-outline-danger remove-facility">Remove Facility</button>
+</div>
+                <div class="card-body">
+                    <div class="row g-3 facility-fields">
+                        <div class="col-md-6">
+<label class="form-label">Facility Name</label>
+<input name="Facilities[@i].Facility.FacilityName" value="@Model.Facilities[i].Facility.FacilityName" data-field="FacilityName" class="form-control" required maxlength="100"/>
+</div>
+                        <div class="col-md-6">
+<label class="form-label">Address</label>
+<input name="Facilities[@i].Facility.Address" value="@Model.Facilities[i].Facility.Address" data-field="Address" class="form-control" maxlength="150"/>
+</div>
+                        <div class="col-md-4">
+<label class="form-label">City</label>
+<input name="Facilities[@i].Facility.City" value="@Model.Facilities[i].Facility.City" data-field="City" class="form-control" maxlength="75"/>
+</div>
+                        <div class="col-md-4">
+<label class="form-label">State</label>
+<input name="Facilities[@i].Facility.State" value="@Model.Facilities[i].Facility.State" data-field="State" class="form-control" maxlength="30"/>
+</div>
+                        <div class="col-md-4">
+<label class="form-label">ZIP Code</label>
+<input name="Facilities[@i].Facility.ZipCode" value="@Model.Facilities[i].Facility.ZipCode" data-field="ZipCode" class="form-control" maxlength="15"/>
+</div>
+                        <div class="col-md-6">
+<label class="form-label">Facility Contact</label>
+<input name="Facilities[@i].Facility.ContactName" value="@Model.Facilities[i].Facility.ContactName" data-field="ContactName" class="form-control" maxlength="100"/>
+</div>
+                        <div class="col-md-6">
+<label class="form-label">Contact Phone</label>
+<input name="Facilities[@i].Facility.ContactPhone" value="@Model.Facilities[i].Facility.ContactPhone" data-field="ContactPhone" class="form-control" maxlength="25"/>
+</div>
+                    </div>
+                    <hr/>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+<h3 class="h6 mb-0">Assets at this Facility</h3>
+<button type="button" class="btn btn-sm btn-outline-secondary add-asset">+ Add Asset</button>
+</div>
+                    <div class="asset-list">
+                    @for(var j=0;j<Model.Facilities[i].Assets.Count;j++)
+                    {
+                        <div class="border rounded p-3 mb-2 asset-row">
+<div class="d-flex justify-content-between mb-2">
+<strong class="asset-title">Asset @(j+1)</strong>
+<button type="button" class="btn btn-sm btn-outline-danger remove-asset">Remove</button>
+</div>
+<div class="row g-2">
+<div class="col-md-4">
+<label class="form-label">Asset Name</label>
+<input name="Facilities[@i].Assets[@j].AssetName" value="@Model.Facilities[i].Assets[j].AssetName" data-field="AssetName" class="form-control" required maxlength="100"/>
+</div>
+<div class="col-md-4">
+<label class="form-label">Asset Type</label>
+<input name="Facilities[@i].Assets[@j].AssetType" value="@Model.Facilities[i].Assets[j].AssetType" data-field="AssetType" class="form-control" maxlength="75"/>
+</div>
+<div class="col-md-4">
+<label class="form-label">Manufacturer</label>
+<input name="Facilities[@i].Assets[@j].Manufacturer" value="@Model.Facilities[i].Assets[j].Manufacturer" data-field="Manufacturer" class="form-control" maxlength="100"/>
+</div>
+<div class="col-md-4">
+<label class="form-label">Model Number</label>
+<input name="Facilities[@i].Assets[@j].ModelNumber" value="@Model.Facilities[i].Assets[j].ModelNumber" data-field="ModelNumber" class="form-control" maxlength="75"/>
+</div>
+<div class="col-md-4">
+<label class="form-label">Serial Number</label>
+<input name="Facilities[@i].Assets[@j].SerialNumber" value="@Model.Facilities[i].Assets[j].SerialNumber" data-field="SerialNumber" class="form-control" maxlength="75"/>
+</div>
+<div class="col-md-4">
+<label class="form-label">Asset Condition</label>
+<select name="Facilities[@i].Assets[@j].AssetCondition" data-field="AssetCondition" class="form-select">
+<option>Excellent</option>
+<option>Good</option>
+<option>Fair</option>
+<option>Poor</option>
+<option>Out of Service</option>
+</select>
+</div>
+</div>
+</div>
+                    }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <button type="submit" class="btn btn-primary">Save Customer, Facilities, and Assets</button>
+    <a asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+<template id="facilityTemplate">
+<div class="card mb-4 facility-row">
+<div class="card-header d-flex justify-content-between">
+<strong class="facility-title">Facility</strong>
+<button type="button" class="btn btn-sm btn-outline-danger remove-facility">Remove Facility</button>
+</div>
+<div class="card-body">
+<div class="row g-3 facility-fields">
+<div class="col-md-6">
+<label class="form-label">Facility Name</label>
+<input data-field="FacilityName" class="form-control" required maxlength="100"/>
+</div>
+<div class="col-md-6">
+<label class="form-label">Address</label>
+<input data-field="Address" class="form-control" maxlength="150"/>
+</div>
+<div class="col-md-4">
+<label class="form-label">City</label>
+<input data-field="City" class="form-control" maxlength="75"/>
+</div>
+<div class="col-md-4">
+<label class="form-label">State</label>
+<input data-field="State" class="form-control" maxlength="30"/>
+</div>
+<div class="col-md-4">
+<label class="form-label">ZIP Code</label>
+<input data-field="ZipCode" class="form-control" maxlength="15"/>
+</div>
+<div class="col-md-6">
+<label class="form-label">Facility Contact</label>
+<input data-field="ContactName" class="form-control" maxlength="100"/>
+</div>
+<div class="col-md-6">
+<label class="form-label">Contact Phone</label>
+<input data-field="ContactPhone" class="form-control" maxlength="25"/>
+</div>
+</div>
+<hr/>
+<div class="d-flex justify-content-between align-items-center mb-2">
+<h3 class="h6 mb-0">Assets at this Facility</h3>
+<button type="button" class="btn btn-sm btn-outline-secondary add-asset">+ Add Asset</button>
+</div>
+<div class="asset-list">
+</div>
+</div>
+</div>
+</template>
+
+<template id="assetTemplate">
+<div class="border rounded p-3 mb-2 asset-row">
+<div class="d-flex justify-content-between mb-2">
+<strong class="asset-title">Asset</strong>
+<button type="button" class="btn btn-sm btn-outline-danger remove-asset">Remove</button>
+</div>
+<div class="row g-2">
+<div class="col-md-4">
+<label class="form-label">Asset Name</label>
+<input data-field="AssetName" class="form-control" required maxlength="100"/>
+</div>
+<div class="col-md-4">
+<label class="form-label">Asset Type</label>
+<input data-field="AssetType" class="form-control" maxlength="75"/>
+</div>
+<div class="col-md-4">
+<label class="form-label">Manufacturer</label>
+<input data-field="Manufacturer" class="form-control" maxlength="100"/>
+</div>
+<div class="col-md-4">
+<label class="form-label">Model Number</label>
+<input data-field="ModelNumber" class="form-control" maxlength="75"/>
+</div>
+<div class="col-md-4">
+<label class="form-label">Serial Number</label>
+<input data-field="SerialNumber" class="form-control" maxlength="75"/>
+</div>
+<div class="col-md-4">
+<label class="form-label">Asset Condition</label>
+<select data-field="AssetCondition" class="form-select">
+<option>Excellent</option>
+<option>Good</option>
+<option>Fair</option>
+<option>Poor</option>
+<option>Out of Service</option>
+</select>
+</div>
+</div>
+</div>
+</template>
+
+@section Scripts {
+<partial name="_ValidationScriptsPartial" />
+<script>
+const list=document.getElementById('facilityList');
+function renumber(){
+ [...list.querySelectorAll('.facility-row')].forEach((facility,i)=>{
+  facility.dataset.facilityIndex=i; facility.querySelector('.facility-title').textContent=`Facility ${i+1}`;
+  facility.querySelectorAll('.facility-fields [data-field]').forEach(input=>input.name=`Facilities[${i}].Facility.${input.dataset.field}`);
+  [...facility.querySelectorAll('.asset-row')].forEach((asset,j)=>{
+   asset.querySelector('.asset-title').textContent=`Asset ${j+1}`;
+   asset.querySelectorAll('[data-field]').forEach(input=>input.name=`Facilities[${i}].Assets[${j}].${input.dataset.field}`);
+  });
+ });
+}
+document.getElementById('addFacility').addEventListener('click',()=>{list.append(document.getElementById('facilityTemplate').content.cloneNode(true));renumber();});
+list.addEventListener('click',event=>{
+ if(event.target.classList.contains('remove-facility')&&list.querySelectorAll('.facility-row').length>1)event.target.closest('.facility-row').remove();
+ if(event.target.classList.contains('add-asset'))event.target.closest('.facility-row').querySelector('.asset-list').append(document.getElementById('assetTemplate').content.cloneNode(true));
+ if(event.target.classList.contains('remove-asset'))event.target.closest('.asset-row').remove();
+ renumber();
+});
+renumber();
+</script>
+}

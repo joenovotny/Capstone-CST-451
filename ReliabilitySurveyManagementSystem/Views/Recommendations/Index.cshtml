@@ -1,0 +1,29 @@
+@model IEnumerable<ReliabilitySurveyManagementSystem.Models.Recommendation>
+<div class="d-flex justify-content-between">
+<h1>Recommendations</h1>
+<a class="btn btn-primary" asp-action="Create">Add Recommendation</a>
+</div>
+<table class="table table-hover">
+<thead>
+<tr>
+<th>Asset</th>
+<th>Recommendation</th>
+<th>Priority</th>
+<th>Status</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody>
+@foreach(var x in Model){
+<tr>
+<td>@x.Finding?.Asset?.AssetName</td>
+<td>@x.RecommendationDescription</td>
+<td>@x.Priority</td>
+<td>@x.Status</td>
+<td>
+<a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@x.RecommendationId">Edit</a>
+</td>
+</tr>
+}</tbody>
+</table>

@@ -1,0 +1,51 @@
+@model ReliabilitySurveyManagementSystem.Models.Asset
+<h1>@(Model.AssetId==0?"Add":"Edit") Asset</h1>
+<form asp-action="Save" method="post" class="row g-3">
+<input asp-for="AssetId" type="hidden"/>
+<div asp-validation-summary="ModelOnly" class="text-danger">
+</div>
+<div class="col-md-6">
+<label asp-for="FacilityId" class="form-label">Facility</label>
+<select asp-for="FacilityId" asp-items="ViewBag.Facilities" class="form-select">
+</select>
+</div>
+<div class="col-md-6">
+<label asp-for="AssetName" class="form-label">
+</label>
+<input asp-for="AssetName" class="form-control"/>
+</div>
+<div class="col-md-4">
+<label asp-for="AssetType" class="form-label">
+</label>
+<input asp-for="AssetType" class="form-control"/>
+</div>
+<div class="col-md-4">
+<label asp-for="Manufacturer" class="form-label">
+</label>
+<input asp-for="Manufacturer" class="form-control"/>
+</div>
+<div class="col-md-4">
+<label asp-for="ModelNumber" class="form-label">
+</label>
+<input asp-for="ModelNumber" class="form-control"/>
+</div>
+<div class="col-md-6">
+<label asp-for="SerialNumber" class="form-label">
+</label>
+<input asp-for="SerialNumber" class="form-control"/>
+</div>
+<div class="col-md-6">
+<label asp-for="AssetCondition" class="form-label">
+</label>
+<select asp-for="AssetCondition" class="form-select">
+<option>Excellent</option>
+<option>Good</option>
+<option>Fair</option>
+<option>Poor</option>
+<option>Out of Service</option>
+</select>
+</div>
+<div>
+<button class="btn btn-primary">Save</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</div>
+</form>

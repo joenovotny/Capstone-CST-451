@@ -1,0 +1,46 @@
+@model ReliabilitySurveyManagementSystem.Models.Customer
+<h1>@(Model.CustomerId==0?"Add":"Edit") Customer</h1>
+<form asp-action="Save" method="post" class="row g-3">
+<input asp-for="CustomerId" type="hidden"/>
+<div asp-validation-summary="All" class="text-danger">
+</div>
+<div class="col-md-6">
+<label asp-for="CustomerName" class="form-label">
+</label>
+<input asp-for="CustomerName" class="form-control"/>
+<span asp-validation-for="CustomerName" class="text-danger">
+</span>
+</div>
+<div class="col-md-6">
+<label asp-for="Industry" class="form-label">
+</label>
+<input asp-for="Industry" class="form-control"/>
+<span asp-validation-for="Industry" class="text-danger">
+</span>
+</div>
+<div class="col-md-4">
+<label asp-for="ContactName" class="form-label">
+</label>
+<input asp-for="ContactName" class="form-control"/>
+<span asp-validation-for="ContactName" class="text-danger">
+</span>
+</div>
+<div class="col-md-4">
+<label asp-for="ContactEmail" class="form-label">
+</label>
+<input asp-for="ContactEmail" class="form-control"/>
+<span asp-validation-for="ContactEmail" class="text-danger">
+</span>
+</div>
+<div class="col-md-4">
+<label asp-for="ContactPhone" class="form-label">
+</label>
+<input asp-for="ContactPhone" class="form-control"/>
+<span asp-validation-for="ContactPhone" class="text-danger">
+</span>
+</div>
+<div>
+<button type="submit" class="btn btn-primary">Save</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

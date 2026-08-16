@@ -1,0 +1,41 @@
+@model ReliabilitySurveyManagementSystem.Models.Survey
+<h1>@(Model.SurveyId==0?"Create":"Edit") Survey</h1>
+<form asp-action="Save" method="post" class="row g-3">
+<input asp-for="SurveyId" type="hidden"/>
+<input asp-for="UserId" type="hidden"/>
+<div asp-validation-summary="ModelOnly" class="text-danger">
+</div>
+<div class="col-md-6">
+<label asp-for="FacilityId" class="form-label">Facility</label>
+<select asp-for="FacilityId" asp-items="ViewBag.Facilities" class="form-select">
+</select>
+</div>
+<div class="col-md-6">
+<label asp-for="SurveyTitle" class="form-label">
+</label>
+<input asp-for="SurveyTitle" class="form-control"/>
+</div>
+<div class="col-md-6">
+<label asp-for="SurveyDate" class="form-label">
+</label>
+<input asp-for="SurveyDate" class="form-control"/>
+</div>
+<div class="col-md-6">
+<label asp-for="Status" class="form-label">
+</label>
+<select asp-for="Status" class="form-select">
+<option>Draft</option>
+<option>In Progress</option>
+<option>Complete</option>
+</select>
+</div>
+<div class="col-12">
+<label asp-for="Notes" class="form-label">
+</label>
+<textarea asp-for="Notes" class="form-control" rows="4">
+</textarea>
+</div>
+<div>
+<button class="btn btn-primary">Save</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</div>
+</form>

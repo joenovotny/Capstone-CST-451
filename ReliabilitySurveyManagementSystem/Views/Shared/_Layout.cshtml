@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>@ViewData["Title"] - RSMS</title>
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<div class="container">
+<a class="navbar-brand" asp-controller="Dashboard" asp-action="Index">RSMS</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon">
+</span>
+</button>
+<div class="collapse navbar-collapse" id="nav">
+@if(User.Identity?.IsAuthenticated==true)
+{
+<ul class="navbar-nav me-auto">
+<li class="nav-item">
+<a class="nav-link" asp-controller="Customers" asp-action="Index">Customers</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" asp-controller="Facilities" asp-action="Index">Facilities</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" asp-controller="Assets" asp-action="Index">Assets</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" asp-controller="Surveys" asp-action="Index">Surveys</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" asp-controller="Findings" asp-action="Index">Findings</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" asp-controller="Recommendations" asp-action="Index">Recommendations</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" asp-controller="Reports" asp-action="Index">Reports</a>
+</li>
+@if(User.IsInRole("Administrator")){
+<li class="nav-item">
+<a class="nav-link" asp-controller="Users" asp-action="Index">Users</a>
+</li>
+}</ul>
+<span class="navbar-text text-white me-3">@User.Identity.Name</span>
+<form asp-controller="Account" asp-action="Logout" method="post">
+<button class="btn btn-outline-light btn-sm">Log out</button>
+</form>
+}
+</div>
+</div>
+</nav>
+<main class="container py-4">
+@if(TempData["Success"]!=null){
+<div class="alert alert-success">@TempData["Success"]</div>
+}@RenderBody()</main>
+<footer class="border-top py-3 text-muted">
+<div class="container">Reliability Survey Management System</div>
+</footer>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+</script>@await RenderSectionAsync("Scripts",required:false)
+</body>
+</html>

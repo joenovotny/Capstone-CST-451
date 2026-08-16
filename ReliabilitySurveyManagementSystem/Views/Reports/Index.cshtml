@@ -1,0 +1,48 @@
+@model IEnumerable<ReliabilitySurveyManagementSystem.Models.Survey>
+<h1>Reports</h1>
+<p class="text-muted">Summary reports from current survey data. Use the browser print command to save a PDF.</p>
+<div class="row g-3 mb-4">
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">Findings by Severity</div>
+<ul class="list-group list-group-flush">
+@foreach(var x in ViewBag.Severity){
+<li class="list-group-item d-flex justify-content-between">@x.Label <span class="badge bg-primary">@x.Count</span>
+</li>
+}</ul>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">Recommendations by Status</div>
+<ul class="list-group list-group-flush">
+@foreach(var x in ViewBag.Status){
+<li class="list-group-item d-flex justify-content-between">@x.Label <span class="badge bg-primary">@x.Count</span>
+</li>
+}</ul>
+</div>
+</div>
+</div>
+<h2 class="h4">Survey Reliability Report</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Survey</th>
+<th>Facility</th>
+<th>Date</th>
+<th>Findings</th>
+<th>Recommendations</th>
+</tr>
+</thead>
+<tbody>
+@foreach(var x in Model){
+<tr>
+<td>@x.SurveyTitle</td>
+<td>@x.Facility?.FacilityName</td>
+<td>@x.SurveyDate.ToShortDateString()</td>
+<td>@x.Findings.Count</td>
+<td>@x.Findings.Sum(f=>f.Recommendations.Count)</td>
+</tr>
+}</tbody>
+</table>
+<button onclick="window.print()" class="btn btn-outline-primary">Print Report</button>

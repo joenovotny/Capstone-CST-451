@@ -1,0 +1,81 @@
+@model IEnumerable<ReliabilitySurveyManagementSystem.Models.Survey>
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1>Dashboard</h1>
+        <p class="text-muted">Reliability survey activity at a glance.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary"
+           asp-controller="Customers"
+           asp-action="Setup">Add New Customer</a>
+        <a class="btn btn-primary"
+           asp-controller="Surveys"
+           asp-action="Create">New Survey</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted">Customers</div>
+                <div class="display-6">@ViewBag.Customers</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted">Facilities</div>
+                <div class="display-6">@ViewBag.Facilities</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted">Assets</div>
+                <div class="display-6">@ViewBag.Assets</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted">Open Recommendations</div>
+                <div class="display-6">@ViewBag.OpenRecommendations</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h4">Recent Surveys</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Facility</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var survey in Model)
+        {
+            <tr>
+                <td>@survey.SurveyTitle</td>
+                <td>@survey.Facility?.FacilityName</td>
+                <td>@survey.SurveyDate.ToShortDateString()</td>
+                <td>
+<span class="badge bg-secondary">@survey.Status</span>
+</td>
+            </tr>
+        }
+    </tbody>
+</table>
