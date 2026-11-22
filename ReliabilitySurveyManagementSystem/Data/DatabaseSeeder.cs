@@ -10,8 +10,6 @@ public static class DatabaseSeeder
     {
         var db = services.GetRequiredService<ApplicationDbContext>();
 
-        // EnsureCreated is suitable for this academic project: it creates the database
-        // and tables on the first run, and makes no changes when they already exist.
         await db.Database.EnsureCreatedAsync();
 
         // Seed the demonstration accounts only when no users are present. This keeps

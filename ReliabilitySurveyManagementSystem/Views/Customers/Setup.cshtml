@@ -228,6 +228,7 @@
 <partial name="_ValidationScriptsPartial" />
 <script>
 const list=document.getElementById('facilityList');
+// Keep collection indexes sequential so ASP.NET Core can bind the nested form.
 function renumber(){
  [...list.querySelectorAll('.facility-row')].forEach((facility,i)=>{
   facility.dataset.facilityIndex=i; facility.querySelector('.facility-title').textContent=`Facility ${i+1}`;

@@ -10,13 +10,30 @@ namespace ReliabilitySurveyManagementSystem.Controllers;
 [Authorize]
 public class FacilitiesController(ApplicationDbContext db) : Controller
 {
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? searchTerm)
     {
-        var facilities = await db.Facilities
+        var facilityQuery = db.Facilities
             .Include(facility => facility.Customer)
+            .AsQueryable();
+
+        // Search both the facility fields and its related customer name.
+        if (!string.IsNullOrWhiteSpace(searchTerm))
+        {
+            searchTerm = searchTerm.Trim();
+
+            facilityQuery = facilityQuery.Where(facility =>
+                facility.FacilityName.Contains(searchTerm)
+                || (facility.City != null && facility.City.Contains(searchTerm))
+                || (facility.State != null && facility.State.Contains(searchTerm))
+                || (facility.Customer != null
+                    && facility.Customer.CustomerName.Contains(searchTerm)));
+        }
+
+        var facilities = await facilityQuery
             .OrderBy(facility => facility.FacilityName)
             .ToListAsync();
 
+        ViewBag.SearchTerm = searchTerm;
         return View(facilities);
     }
 

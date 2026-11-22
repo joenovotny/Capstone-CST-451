@@ -42,6 +42,7 @@ public class AccountController(ApplicationDbContext db) : Controller
             return View(model);
         }
 
+        // User and support role-based authorization.
         var claims = new[]
         {
             new Claim(ClaimTypes.NameIdentifier, user!.UserId.ToString()),

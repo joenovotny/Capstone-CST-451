@@ -60,6 +60,7 @@ public class FindingsController(ApplicationDbContext db) : Controller
             return BadRequest(new { message = "Asset name is required." });
         }
 
+        // The new asset belongs to the facility selected by the survey.
         var survey = await db.Surveys
             .AsNoTracking()
             .SingleOrDefaultAsync(item => item.SurveyId == surveyId);

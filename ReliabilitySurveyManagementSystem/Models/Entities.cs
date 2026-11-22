@@ -93,7 +93,7 @@ public class Recommendation
     public Finding? Finding { get; set; }
 }
 
-// Small audit table supporting the approved architecture's traceability requirement.
+// Small audit table to track user actions on the system. This is useful for security and accountability.
 public class AuditLog
 {
     public int AuditLogId { get; set; }

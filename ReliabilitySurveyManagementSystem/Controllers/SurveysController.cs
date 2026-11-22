@@ -44,6 +44,7 @@ public class SurveysController(ApplicationDbContext db) : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Save(Survey survey)
     {
+        // Assign the survey to the authenticated user instead of trusting form data.
         survey.UserId = int.Parse(
             User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 

@@ -10,12 +10,30 @@ namespace ReliabilitySurveyManagementSystem.Controllers;
 [Authorize]
 public class CustomersController(ApplicationDbContext db) : Controller
 {
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? searchTerm)
     {
-        var customers = await db.Customers
+        var customerQuery = db.Customers.AsQueryable();
+
+        // Apply the filter only when the user entered a search value.
+        if (!string.IsNullOrWhiteSpace(searchTerm))
+        {
+            searchTerm = searchTerm.Trim();
+
+            customerQuery = customerQuery.Where(customer =>
+                customer.CustomerName.Contains(searchTerm)
+                || (customer.Industry != null
+                    && customer.Industry.Contains(searchTerm))
+                || (customer.ContactName != null
+                    && customer.ContactName.Contains(searchTerm))
+                || (customer.ContactEmail != null
+                    && customer.ContactEmail.Contains(searchTerm)));
+        }
+
+        var customers = await customerQuery
             .OrderBy(customer => customer.CustomerName)
             .ToListAsync();
 
+        ViewBag.SearchTerm = searchTerm;
         return View(customers);
     }
 
@@ -33,6 +51,7 @@ public class CustomersController(ApplicationDbContext db) : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Setup(CustomerSetupViewModel model)
     {
+        // Navigation properties are built below and are not entered on the form.
         var nestedNavigationKeys = ModelState.Keys
             .Where(key => key.Contains(".Customer")
                 || key.Contains(".Assets")
@@ -56,6 +75,7 @@ public class CustomersController(ApplicationDbContext db) : Controller
             return View(model);
         }
 
+        // Build the customer, facility, and asset relationships before saving once.
         foreach (var entry in model.Facilities)
         {
             foreach (var asset in entry.Assets)

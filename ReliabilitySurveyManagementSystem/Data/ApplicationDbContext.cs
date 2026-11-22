@@ -16,6 +16,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
+        // Configure the database relationships and their delete behavior.
         builder.Entity<User>()
             .HasIndex(user => user.Username)
             .IsUnique();

@@ -5,6 +5,7 @@ namespace ReliabilitySurveyManagementSystem.Tests;
 
 public class ModelValidationTests
 {
+    // Run the same data-annotation validation used by MVC forms.
     private static List<ValidationResult> Validate(object value)
     {
         var results = new List<ValidationResult>();

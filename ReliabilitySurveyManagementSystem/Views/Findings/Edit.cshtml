@@ -110,6 +110,7 @@
 <partial name="_ValidationScriptsPartial" />
 <script>
 const quickForm=document.getElementById('quickAssetForm');
+// Save the asset without leaving the finding form, then select the new record.
 quickForm.addEventListener('submit',async event=>{
  event.preventDefault();
  const error=document.getElementById('quickAssetError');
